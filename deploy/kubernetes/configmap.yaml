@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ba-pilot-ts-observer-20261128-config
+  namespace: deployflow-test
+  labels:
+    app.kubernetes.io/name: ba-pilot-ts-observer-20261128
+    app.kubernetes.io/managed-by: deployflow
+    app.kubernetes.io/instance: 6a690ef4-6eee-4845-9321-e5ce979a9127
+data:
+  PORT: '3215'
+  HOST: 0.0.0.0
+  NODE_ENV: production
