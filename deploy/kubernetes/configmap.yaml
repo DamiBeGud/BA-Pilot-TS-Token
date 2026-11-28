@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ba-pilot-ts-token-qual-20261128-config
+  namespace: deployflow-test
+  labels:
+    app.kubernetes.io/name: ba-pilot-ts-token-qual-20261128
+    app.kubernetes.io/managed-by: deployflow
+    app.kubernetes.io/instance: f3d266f8-c1c3-493e-a165-a76bac41769b
+data:
+  PORT: '3215'
+  HOST: 0.0.0.0
+  NODE_ENV: production

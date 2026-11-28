@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ba-pilot-ts-token-qual-20261128
+  namespace: deployflow-test
+  labels: &id001
+    app.kubernetes.io/name: ba-pilot-ts-token-qual-20261128
+    app.kubernetes.io/managed-by: deployflow
+    app.kubernetes.io/instance: f3d266f8-c1c3-493e-a165-a76bac41769b
+spec:
+  type: ClusterIP
+  selector: *id001
+  ports:
+  - name: http
+    port: 3215
+    targetPort: http

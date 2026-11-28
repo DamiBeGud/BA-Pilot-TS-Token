@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ba-pilot-ts-token-qual-20261128
+  namespace: deployflow-test
+  labels: &id001
+    app.kubernetes.io/name: ba-pilot-ts-token-qual-20261128
+    app.kubernetes.io/managed-by: deployflow
+    app.kubernetes.io/instance: f3d266f8-c1c3-493e-a165-a76bac41769b
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+      annotations:
+        deployflow.io/config-sha256: 421cbec143a20362184cfe207534d4b9ca4c5004223600264b251835ce6513f7
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: ba-pilot-ts-token-qual-20261128
+        image: ghcr.io/damibegud/ba-pilot-ts-token:77d47f55bb7fbda908a1228074b110f9d178edff
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3215
+          name: http
+        envFrom:
+        - configMapRef:
+            name: ba-pilot-ts-token-qual-20261128-config
+        env:
+        - name: API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: ba-pilot-ts-token-qual-20261128
+              key: API_TOKEN
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        readinessProbe:
+          httpGet:
+            path: /health/live
+            port: http
+        livenessProbe:
+          httpGet:
+            path: /health/live
+            port: http
